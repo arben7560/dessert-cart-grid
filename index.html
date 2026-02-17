@@ -1,0 +1,233 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Desserts — Cart UI</title>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="page">
+    <div class="layout">
+      <!-- HEADER (dans le grid pour s'aligner avec le panier) -->
+      <header class="page-header">
+        <h1 class="page__title">Desserts</h1>
+      </header>
+
+      <!-- CART (colonne droite sur desktop) -->
+      <aside class="cart" aria-label="Panier">
+        <div class="cart__panel">
+          <h2 class="cart__title">
+            Your Cart <span class="cart__count">(0)</span>
+          </h2>
+
+          <ul class="cart__items" role="list"></ul>
+
+          <div class="cart__totals">
+            <p class="cart__label">Order Total</p>
+            <p class="cart__total">$0.00</p>
+          </div>
+
+          <div class="cart__note" role="note" aria-label="Information livraison">
+            <span class="cart__leaf" aria-hidden="true">🌿</span>
+            <span>This is a carbon-neutral delivery</span>
+          </div>
+
+          <button class="cart__confirm" type="button" id="checkout-btn">
+            Confirmer et payer
+          </button>
+        </div>
+      </aside>
+
+
+      <!-- PRODUCTS (colonne gauche) -->
+      <section class="products" aria-label="Liste des desserts">
+        <div class="products__grid">
+          <!-- Card -->
+          <article class="product" data-product="waffle">
+            <div class="product__media">
+              <img class="product__img" src="https://picsum.photos/seed/waffle/600/450" alt="Waffle with Berries" />
+              <div class="product__overlay">
+                <button class="pill pill--add" type="button" data-action="add">
+                  <span class="pill__icon" aria-hidden="true">🛒</span>
+                  <span>Add to Cart</span>
+                </button>
+
+                <div class="pill pill--qty is-hidden" data-qty>
+                  <button class="pill__btn" type="button" data-action="dec" aria-label="Diminuer la quantité">
+                    −
+                  </button>
+                  <span class="pill__count" data-count>0</span>
+                  <button class="pill__btn" type="button" data-action="inc" aria-label="Augmenter la quantité">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product__meta">
+              <p class="product__kicker">Waffle</p>
+              <h2 class="product__name">Waffle with Berries</h2>
+              <p class="product__price">$6.50</p>
+            </div>
+          </article>
+
+          <article class="product" data-product="creme-brulee">
+            <div class="product__media">
+              <img class="product__img" src="https://picsum.photos/seed/brulee/600/450"
+                alt="Vanilla Bean Crème Brûlée" />
+              <div class="product__overlay">
+                <button class="pill pill--add" type="button" data-action="add">
+                  <span class="pill__icon" aria-hidden="true">🛒</span>
+                  <span>Add to Cart</span>
+                </button>
+
+                <div class="pill pill--qty is-hidden" data-qty>
+                  <button class="pill__btn" type="button" data-action="dec" aria-label="Diminuer la quantité">
+                    −
+                  </button>
+                  <span class="pill__count" data-count>0</span>
+                  <button class="pill__btn" type="button" data-action="inc" aria-label="Augmenter la quantité">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product__meta">
+              <p class="product__kicker">Crème Brûlée</p>
+              <h2 class="product__name">Vanilla Bean Crème Brûlée</h2>
+              <p class="product__price">$7.00</p>
+            </div>
+          </article>
+
+          <article class="product" data-product="macaron">
+            <div class="product__media">
+              <img class="product__img" src="https://picsum.photos/seed/macaron/600/450" alt="Macaron Mix of Five" />
+              <div class="product__overlay">
+                <button class="pill pill--add" type="button" data-action="add">
+                  <span class="pill__icon" aria-hidden="true">🛒</span>
+                  <span>Add to Cart</span>
+                </button>
+
+                <div class="pill pill--qty is-hidden" data-qty>
+                  <button class="pill__btn" type="button" data-action="dec" aria-label="Diminuer la quantité">
+                    −
+                  </button>
+                  <span class="pill__count" data-count>0</span>
+                  <button class="pill__btn" type="button" data-action="inc" aria-label="Augmenter la quantité">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product__meta">
+              <p class="product__kicker">Macaron</p>
+              <h2 class="product__name">Macaron Mix of Five</h2>
+              <p class="product__price">$8.00</p>
+            </div>
+          </article>
+
+          <article class="product" data-product="tiramisu">
+            <div class="product__media">
+              <img class="product__img" src="https://picsum.photos/seed/tiramisu/600/450" alt="Classic Tiramisu" />
+              <div class="product__overlay">
+                <button class="pill pill--add" type="button" data-action="add">
+                  <span class="pill__icon" aria-hidden="true">🛒</span>
+                  <span>Add to Cart</span>
+                </button>
+
+                <div class="pill pill--qty is-hidden" data-qty>
+                  <button class="pill__btn" type="button" data-action="dec" aria-label="Diminuer la quantité">
+                    −
+                  </button>
+                  <span class="pill__count" data-count>0</span>
+                  <button class="pill__btn" type="button" data-action="inc" aria-label="Augmenter la quantité">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product__meta">
+              <p class="product__kicker">Tiramisu</p>
+              <h2 class="product__name">Classic Tiramisu</h2>
+              <p class="product__price">$5.50</p>
+            </div>
+          </article>
+
+          <article class="product" data-product="baklava">
+            <div class="product__media">
+              <img class="product__img" src="https://picsum.photos/seed/baklava/600/450" alt="Pistachio Baklava" />
+              <div class="product__overlay">
+                <button class="pill pill--add" type="button" data-action="add">
+                  <span class="pill__icon" aria-hidden="true">🛒</span>
+                  <span>Add to Cart</span>
+                </button>
+
+                <div class="pill pill--qty is-hidden" data-qty>
+                  <button class="pill__btn" type="button" data-action="dec" aria-label="Diminuer la quantité">
+                    −
+                  </button>
+                  <span class="pill__count" data-count>0</span>
+                  <button class="pill__btn" type="button" data-action="inc" aria-label="Augmenter la quantité">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product__meta">
+              <p class="product__kicker">Baklava</p>
+              <h2 class="product__name">Pistachio Baklava</h2>
+              <p class="product__price">$4.00</p>
+            </div>
+          </article>
+
+          <article class="product" data-product="pie">
+            <div class="product__media">
+              <img class="product__img" src="https://picsum.photos/seed/pie/600/450" alt="Lemon Meringue Pie" />
+              <div class="product__overlay">
+                <button class="pill pill--add" type="button" data-action="add">
+                  <span class="pill__icon" aria-hidden="true">🛒</span>
+                  <span>Add to Cart</span>
+                </button>
+
+                <div class="pill pill--qty is-hidden" data-qty>
+                  <button class="pill__btn" type="button" data-action="dec" aria-label="Diminuer la quantité">
+                    −
+                  </button>
+                  <span class="pill__count" data-count>0</span>
+                  <button class="pill__btn" type="button" data-action="inc" aria-label="Augmenter la quantité">
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="product__meta">
+              <p class="product__kicker">Pie</p>
+              <h2 class="product__name">Lemon Meringue Pie</h2>
+              <p class="product__price">$5.00</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

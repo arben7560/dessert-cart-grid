@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Checkout — Desserts</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <main class="page">
+        <div class="checkout">
+            <header class="page-header">
+                <div>
+                    <h1 class="page__title">Checkout</h1>
+                    <p class="checkout__subtitle">
+                        Reservation expires in
+                        <strong class="checkout__timer" data-timer>15:00</strong>
+                    </p>
+                </div>
+
+                <a class="checkout__back" href="index.html">← Back to shop</a>
+            </header>
+
+            <div class="checkout__layout">
+                <!-- Left: summary -->
+                <section class="checkout__panel" aria-label="Récapitulatif commande">
+                    <h2 class="checkout__h2">Your items</h2>
+
+                    <ul class="checkout__items" role="list" data-checkout-items></ul>
+
+                    <div class="checkout__totals">
+                        <p class="checkout__label">Subtotal</p>
+                        <p class="checkout__value" data-subtotal>$0.00</p>
+                    </div>
+
+                    <div class="checkout__totals">
+                        <p class="checkout__label">Shipping</p>
+                        <p class="checkout__value" data-shipping>$0.00</p>
+                    </div>
+
+                    <div class="checkout__totals checkout__totals--grand">
+                        <p class="checkout__label">Total</p>
+                        <p class="checkout__value" data-total>$0.00</p>
+                    </div>
+
+                    <p class="checkout__hint" data-expired-note hidden>
+                        Your reservation expired. Please start a new order.
+                    </p>
+                </section>
+
+                <!-- Right: shipping + payment -->
+                <aside class="checkout__panel" aria-label="Livraison et paiement">
+                    <h2 class="checkout__h2">Delivery</h2>
+
+                    <form class="checkout__shipping" data-shipping-form>
+                        <label class="ship">
+                            <input type="radio" name="shipping" value="standard" checked />
+                            <span class="ship__meta">
+                                <span class="ship__title">Standard</span>
+                                <span class="ship__desc">2–4 days</span>
+                            </span>
+                            <span class="ship__price" data-ship-standard>$0.00</span>
+                        </label>
+
+                        <label class="ship">
+                            <input type="radio" name="shipping" value="express" />
+                            <span class="ship__meta">
+                                <span class="ship__title">Express</span>
+                                <span class="ship__desc">Same day</span>
+                            </span>
+                            <span class="ship__price" data-ship-express>$0.00</span>
+                        </label>
+                    </form>
+
+                    <div class="checkout__cta">
+                        <button class="cart__confirm" type="button" data-pay>
+                            Confirm Order
+                        </button>
+                        <button class="checkout__ghost" type="button" data-cancel>
+                            Cancel reservation
+                        </button>
+                    </div>
+
+                    <p class="checkout__legal">
+                        This is a fictional checkout. Payment is simulated.
+                    </p>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal confirmation -->
+    <div class="modal is-hidden" role="dialog" aria-modal="true" aria-label="Order confirmation" data-modal>
+        <div class="modal__backdrop" data-close></div>
+        <div class="modal__panel">
+            <h2 class="modal__title">Order confirmed ✅</h2>
+            <p class="modal__text">
+                Thanks! Your payment was successful and your order is confirmed.
+            </p>
+
+            <div class="modal__actions">
+                <a class="cart__confirm" href="index.html" data-new-order>Start new order</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal cancel confirmation -->
+<div
+  class="modal is-hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Cancel order confirmation"
+  data-cancel-modal
+>
+  <div class="modal__backdrop" data-cancel-close></div>
+  <div class="modal__panel">
+    <h2 class="modal__title">Annuler la commande ?</h2>
+    <p class="modal__text">
+      Êtes-vous sûr de vouloir annuler votre commande ?
+    </p>
+
+    <div class="modal__actions modal__actions--split">
+      <button class="checkout__ghost" type="button" data-cancel-no>
+        Non
+      </button>
+      <button class="cart__confirm" type="button" data-cancel-yes>
+        Oui
+      </button>
+    </div>
+  </div>
+</div>
+
+
+    <script src="checkout.js"></script>
+</body>
+
+</html>
